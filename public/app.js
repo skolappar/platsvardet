@@ -63,7 +63,8 @@
     const t = S.uppg;
     const las = t.typ === 'las';
     if (t.dec) return [
-      { nyckel: 'ett', namn: 'ETTA', block: 'etta', varde: las ? t.ett : S.ett },
+      /* with decimals a one is a whole square made of ten strips, so a tenth looks a tenth of it */
+      { nyckel: 'ett', namn: 'ETTA', block: 'hel', varde: las ? t.ett : S.ett },
       { nyckel: 'tiondel', namn: 'TIONDEL', block: 'tiondel', varde: las ? t.tiondel : S.tiondel }
     ];
     return [
@@ -143,7 +144,12 @@
     rad.innerHTML = '';
     if (t.typ === 'las') {
       rad.hidden = false;
-      t.kort.forEach(function (v) {
+      /* the cards in a new order every time: in data.js the right one is always first */
+      const kort = t.kort.slice();
+      for (let j = kort.length - 1; j > 0; j--) {
+        const r = Math.floor(Math.random() * (j + 1)); const x = kort[j]; kort[j] = kort[r]; kort[r] = x;
+      }
+      kort.forEach(function (v) {
         const b = document.createElement('button');
         b.className = 'kort';
         b.textContent = v;

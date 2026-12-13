@@ -107,7 +107,10 @@ header {
 .b-hundra { width: calc(var(--u) * 10); height: calc(var(--u) * 10); border-radius: 5px; background: var(--hundra); }
 .b-tio { width: calc(var(--u) * 2.4); height: calc(var(--u) * 10); border-radius: 4px; background: var(--tio); }
 .b-etta { width: calc(var(--u) * 3.4); height: calc(var(--u) * 3.4); border-radius: 3px; background: var(--etta); }
-.b-tiondel { width: calc(var(--u) * 10); height: calc(var(--u) * 2.4); border-radius: 4px; background: var(--tiondel); }
+.b-tiondel { width: calc(var(--u) * 10); height: max(4px, calc(var(--u) * 1.2)); border-radius: 2px; background: var(--tiondel); }
+/* a one in the decimal level: a whole square of ten tenth strips */
+.b-hel { width: calc(var(--u) * 10); height: calc(var(--u) * 10); border-radius: 3px; background: var(--etta);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 calc(var(--u) * 0.9), rgba(255,255,255,.55) calc(var(--u) * 0.9) var(--u)); }
 .kolTal { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .knappar { display: flex; gap: 6px; }
 .knappar button {
